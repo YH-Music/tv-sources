@@ -1,6 +1,6 @@
 name: daily-mirror
 
-# 每天凌晨(北京时间 02:35)把公开源池镜像进本仓库并同步 Gitee：
+# 每天凌晨(北京时间 02:35)把公开源池镜像进本仓库：
 # 无魔法网络也能拉全频道（App 的 sources.txt 指向本仓库 mirror_*.m3u）
 on:
   schedule:
@@ -37,7 +37,7 @@ jobs:
               "mirror_yang.m3u":   "https://cdn.jsdelivr.net/gh/YanG-1989/m3u@main/Gather.m3u",
               "mirror_iptvorg.m3u":"https://iptv-org.github.io/iptv/countries/cn.m3u",
           }
-          # 成人/违规 + 政治敏感频道名：大陆直连本来也播不了，留着只会触发 Gitee 机器审查
+          # 成人/违规 + 政治敏感频道名：大陆直连本来也播不了，留着只会惹仓库机器审查
           BAD = re.compile(r"成人|色情|做爱|强奸|裸|18禁|麻豆|swag|黑丝|嫩模|淫|偷拍|艳舞|一级|无码|AV作|做ai|做a片|直播女|娇喘|换妻|淫乱|做爰|大纪元|新唐人|NTD|希望之聲|声援|法轮|自由亚洲|美国之音|VOA|RFA|BBC中文|CNN|日经亚洲|镜新闻|壹新闻|壹电视|TVBS|凤凰", re.I)
 
           HDR = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
@@ -178,16 +178,3 @@ jobs:
           git add mirror_*.m3u mirror_*.b64
           git commit -q -m "每日镜像同步 $(date -u +%F\ %R)UTC" || echo "无变化"
           git push -q origin main && echo "GitHub 完成"
-
-      - name: 推 Gitee（国内直连镜像；guovin 只推 b64 防机器审查）
-        run: |
-          git clone -q --depth 1 "https://yh-music:${GITEE_TOKEN}@gitee.com/yh-music/tv-sources.git" gtdst
-          cp mirror_yang.m3u mirror_iptvorg.m3u gtdst/
-          for f in mirror_guovin mirror_yang mirror_iptvorg; do base64 -w0 $f.m3u > gtdst/$f.b64; done
-          cd gtdst
-          git config user.name "tv-sync-bot" && git config user.email "bot@localhost"
-          git add -A
-          git commit -q -m "每日镜像同步 $(date -u +%F\ %R)UTC" || echo "Gitee 无变化"
-          git push -q origin main && echo "Gitee 完成"
-        env:
-          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
