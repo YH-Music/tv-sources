@@ -1,6 +1,7 @@
 # 电视直播 App 源清单：一行一个地址，# 开头是注释
 # 总开关 = Gitee 与 GitHub 两个仓库一起关
-# 镜像以 base64(.b64) 存放可绕开 Gitee 机器审查，App 自动解码；GitHub 侧保留 .m3u 兜底
+# 镜像以 base64(.b64) 存放可绕开 Gitee 机器审查，App 自动解码
+# 12-29: 原三条 GitHub 兜底改指自家服务器镜像(30分钟自动同步)——客户大陆直连拉不通 GitHub，台整批消失
 https://raw.giteeusercontent.com/yh-music/tv-sources/raw/main/cn_direct.m3u
 https://raw.giteeusercontent.com/yh-music/tv-sources/raw/main/hk_tw.m3u
 https://raw.giteeusercontent.com/yh-music/tv-sources/raw/main/hk_direct.b64
@@ -9,6 +10,6 @@ https://raw.giteeusercontent.com/yh-music/tv-sources/raw/main/mirror_yang.b64
 https://raw.giteeusercontent.com/yh-music/tv-sources/raw/main/mirror_iptvorg.b64
 https://raw.giteeusercontent.com/yh-music/tv-sources/raw/main/mirror_yang.m3u
 https://raw.giteeusercontent.com/yh-music/tv-sources/raw/main/mirror_iptvorg.m3u
-https://raw.githubusercontent.com/YH-Music/tv-sources/main/mirror_guovin.m3u
-https://raw.githubusercontent.com/YH-Music/tv-sources/main/cn_direct.m3u
-https://raw.githubusercontent.com/YH-Music/tv-sources/main/hk_direct.m3u
+https://lianfun.com/cfg/tvsrc/tv/mirror_guovin.m3u
+https://lianfun.com/cfg/tvsrc/tv/cn_direct.m3u
+https://lianfun.com/cfg/tvsrc/tv/hk_direct.m3u
